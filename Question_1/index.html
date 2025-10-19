@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Olive Layout Clone</title>
+<style>
+  /* page background */
+  :root{
+    --page-bg: #f6f7e6;       
+    --panel:   #b9bb80;       
+    --panel-2: #d0d39a;       
+    --accent:  #464e1f;       
+    --outer-border: #e1e3c6; 
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* center container similar to the image proportions */
+  .frame{
+    width: 740px;               
+    height: 520px;              
+    margin: 28px auto;
+    box-sizing: border-box;
+    padding: 18px;
+    border: 8px solid rgba(70,78,31,0.06); 
+    background: linear-gradient(#f7f8e8, #f6f6e3);
+  }
+
+  /* content card that holds the blocks */
+  .card{
+    background: var(--page-bg);
+    height:100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  /* the long header bar at top */
+  .top-bar{
+    height: 46px;
+    background: var(--panel);
+    border: 6px solid var(--panel-2);
+    border-radius: 2px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 0 14px;
+    box-sizing: border-box;
+  }
+
+  .top-square{
+    width: 26px;
+    height: 26px;
+    background: var(--accent);
+    box-shadow: inset 0 0 0 4px rgba(0,0,0,0.02);
+  }
+
+  .main-area{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 18px 1fr 1fr 1fr auto;
+    gap: 18px;
+    margin-top: 18px;
+    height: calc(100% - 46px - 18px - 80px); 
+  }
+
+  /* left big sidebar block (tall) */
+  .left-block{
+    grid-row: 1 / span 4;
+    grid-column: 1 / 2;
+    background: var(--panel);
+    border: 6px solid var(--panel-2);
+    border-radius: 2px;
+  }
+
+  /* the right column has three horizontal content boxes */
+  .right-top, .right-mid, .right-bottom{
+    background: var(--panel);
+    border: 6px solid var(--panel-2);
+    border-radius: 2px;
+    
+  }
+  .right-mid{
+    margin-top: 5px;
+  }
+
+  .right-top{ grid-column: 2 / 3; grid-row: 1 / 2; height: 46px; }
+  .right-mid{ grid-column: 2 / 3; grid-row: 2 / 3; height: 110px; }
+  .right-bottom{ grid-column: 2 / 3; grid-row: 3 / 4; height: 110px; }
+
+  /* spacer row between right-mid and right-bottom to match image spacing */
+  .spacer{
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+    display:none; 
+  }
+
+  /* bottom-wide bar */
+  .bottom-bar{
+    margin-top: 18px;
+    height: 56px;
+    background: var(--panel);
+    border: 6px solid var(--panel-2);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* three small dark squares centered inside bottom bar */
+  .dots{
+    display:flex;
+    gap: 18px;
+  }
+  .dot{
+    width: 34px;
+    height: 34px;
+    background: var(--accent);
+    border: 6px solid rgba(70,78,31,0.04);
+    box-sizing: border-box;
+  }
+
+  /* small responsive tweak if viewport is narrow */
+  @media (max-width:780px){
+    .frame{ width: 96%; }
+    .main-area{ grid-template-columns: 140px 1fr; gap:12px; }
+    .left-block{ min-height: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="card">
+      <div class="top-bar">
+        <div class="top-square"></div>
+        <div class="top-square"></div>
+      </div>
+
+      <div class="main-area" style="height: 300px;">
+        <div class="left-block"></div>
+
+        <div class="right-top"></div>
+        <div class="right-mid" style="margin-top: 0;"></div>
+        <div class="right-bottom"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
